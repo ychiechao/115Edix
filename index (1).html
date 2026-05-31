@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宜蘭縣科技輔導團｜日本科技教育交流行程 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a3a5c;--teal:#0f6e56;--blue:#1761a8;--purple:#4a42a8;
+  --red:#b03030;--amber:#b07010;--gold:#d4a017;
+  --lt-teal:#e6f4f0;--lt-blue:#e8f1fb;--lt-purple:#eeedfe;
+  --lt-red:#fbeaea;--lt-amb:#fdf6e3;
+  --bg:#f7f6f2;--card:#fff;--border:#e0ddd5;
+  --text:#1c1b18;--muted:#6b6860;
+  --sans:'Noto Sans TC',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden}
+
+.hero{background:var(--navy);padding:48px 20px 36px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 25% 60%,rgba(15,110,86,.3) 0%,transparent 55%),
+             radial-gradient(ellipse at 80% 20%,rgba(74,66,168,.25) 0%,transparent 50%)}
+.hero-tag{font:500 11px/1 var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;position:relative}
+.hero h1{font-size:clamp(20px,4.5vw,34px);font-weight:700;color:#fff;line-height:1.3;position:relative;margin-bottom:5px}
+.hero h2{font-size:clamp(12px,2.5vw,16px);font-weight:300;color:rgba(255,255,255,.65);position:relative;margin-bottom:24px}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;position:relative}
+.hbadge{font:500 10.5px/1 var(--mono);padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);background:rgba(255,255,255,.07);letter-spacing:.04em}
+.hbadge.gold{border-color:var(--gold);color:var(--gold);background:rgba(212,160,23,.12)}
+
+.hotel-strip{background:linear-gradient(180deg,var(--navy) 0%,#152d49 100%);padding:0 16px 24px}
+.hotel-grid{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;transition:background .2s}
+.hcard:hover{background:rgba(255,255,255,.13)}
+.hdate{font:500 10px/1 var(--mono);color:var(--gold);letter-spacing:.05em;margin-bottom:5px}
+.hname{font-size:12px;font-weight:600;color:#fff;line-height:1.35;margin-bottom:3px}
+.hinfo{font-size:10.5px;color:rgba(255,255,255,.5)}
+.hbf{display:inline-block;font-size:9.5px;margin-top:5px;padding:2px 7px;border-radius:4px}
+.bf-y{background:rgba(15,110,86,.4);color:#7de0b5}
+.bf-n{background:rgba(176,48,48,.3);color:#f5a0a0}
+.bf-opt{background:rgba(186,117,23,.4);color:#ffd580}
+
+.nav-wrap{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.day-nav{max-width:860px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.day-nav::-webkit-scrollbar{display:none}
+.dnbtn{flex-shrink:0;padding:12px 16px;border:none;background:none;cursor:pointer;font:500 12.5px/1 var(--sans);color:var(--muted);border-bottom:2.5px solid transparent;transition:all .2s;white-space:nowrap}
+.dnbtn .dnum{font:500 10px/1 var(--mono);display:block;color:inherit;opacity:.65;margin-bottom:2px}
+.dnbtn:hover{color:var(--text)}
+.dnbtn.on{color:var(--navy);border-bottom-color:var(--navy)}
+
+.main{max-width:860px;margin:0 auto;padding:24px 14px 60px}
+.dpanel{display:none;animation:fu .28s ease}.dpanel.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.day-hd{border-radius:12px;padding:18px 20px;margin-bottom:20px;position:relative;overflow:hidden}
+.day-hd::before{content:'';position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(45deg,currentColor 0,currentColor 1px,transparent 0,transparent 20px);background-size:20px 20px}
+.dh-num{font-size:38px;font-weight:700;line-height:1;opacity:.9;flex-shrink:0}
+.dh-flex{display:flex;align-items:flex-start;gap:14px}
+.dh-date{font:500 10.5px/1 var(--mono);letter-spacing:.08em;opacity:.75;margin-bottom:4px}
+.dh-title{font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.dh-hotel{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.32)}
+.dh-hotel::before{content:'🏨';font-size:11px}
+.day-hd.blue{background:linear-gradient(125deg,#daeaf8,#c0d8f0);color:var(--blue)}
+.day-hd.teal{background:linear-gradient(125deg,#d8f0e8,#bce0d4);color:var(--teal)}
+.day-hd.purple{background:linear-gradient(125deg,#e4e2f8,#d0cdf0);color:var(--purple)}
+.day-hd.red{background:linear-gradient(125deg,#f8dada,#f0c8c8);color:var(--red)}
+
+.route-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 12px 12px;margin-bottom:22px;overflow-x:auto}
+.route-title{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.route-wrap svg{min-width:420px;width:100%;height:auto}
+
+.sec-lbl{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Breakfast box */
+.bf-section{background:#fffae8;border:1px solid #f0c060;border-radius:10px;padding:11px 13px;margin-bottom:16px}
+.bf-section.good{background:var(--lt-teal);border-color:#a0d4be}
+.bf-section.opt{background:#f9f6ff;border-color:#c4c0e8}
+.bf-hd{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.bf-icon{font-size:18px}
+.bf-title{font-size:13px;font-weight:700}
+.bf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;margin-top:8px}
+.bf-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 11px}
+.bf-card-name{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.bf-card-type{font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:.03em}
+.bf-card-desc{font-size:11px;color:#555;line-height:1.5}
+.bf-card-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;font-size:10px;color:#888}
+
+/* VF review */
+.vf-review{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 11px;margin-bottom:6px}
+.vf-rev-src{font-size:10px;color:#aaa;margin-bottom:3px}
+.vf-rev-txt{font-size:11.5px;color:#444;line-height:1.55;font-style:italic}
+
+.itable{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:24px;font-size:12.5px}
+.itable thead tr{background:var(--navy)}
+.itable thead th{padding:10px 12px;text-align:left;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.04em}
+.itable tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+.itable tbody tr:last-child{border-bottom:none}
+.itable tbody tr:hover{background:var(--bg)}
+.itable tbody tr.hi{background:var(--lt-teal)}
+.itable tbody tr.hi:hover{background:#cce8df}
+.itable tbody tr.pu{background:var(--lt-purple)}
+.itable tbody tr.wa{background:var(--lt-red)}
+.itable tbody tr.am{background:var(--lt-amb)}
+.itable tbody tr.bf{background:#fffae8}
+.itable td{padding:9px 12px;vertical-align:top}
+.itable td:first-child{font:400 11px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.ev-name{font-weight:600;color:var(--text)}
+.ev-note{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.pill{display:inline-block;font:500 9.5px/1 var(--mono);padding:2px 6px;border-radius:3px;margin:2px 3px 0 0}
+.p-tr{background:var(--lt-blue);color:var(--blue)}
+.p-wk{background:#f0ede8;color:#666}
+.p-tx{background:var(--lt-purple);color:var(--purple)}
+.p-co{background:var(--lt-teal);color:var(--teal);font-weight:700}
+.p-bf{background:#fffae8;color:var(--amber);font-weight:600}
+.p-bus{background:#fdf0ff;color:#7a22a8;font-weight:600}
+.cost{font:500 11.5px/1 var(--mono);color:var(--teal);text-align:right;white-space:nowrap;vertical-align:middle}
+.cost.z{color:#bbb}
+
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:10px;margin-bottom:22px}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .18s,transform .18s;text-decoration:none;display:block;color:inherit}
+.rc:hover{box-shadow:0 6px 24px rgba(0,0,0,.09);transform:translateY(-2px)}
+.rc-hd{padding:12px 14px 9px;border-bottom:1px solid var(--border)}
+.rc-type{font:400 10px/1 var(--mono);color:var(--muted);letter-spacing:.05em;margin-bottom:4px}
+.rc-name{font-size:13.5px;font-weight:700;margin-bottom:4px}
+.rc-meta{display:flex;gap:10px;font-size:11px;color:var(--muted)}
+.rc-r::before{content:'⭐ ';color:var(--amber)}
+.rc-p::before{content:'💴 '}
+.rc-bd{padding:10px 14px}
+.rc-desc{font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.map-btn{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--blue);background:var(--lt-blue);border:1px solid rgba(23,97,168,.2);border-radius:6px;padding:5px 10px;text-decoration:none;transition:background .14s}
+.map-btn:hover{background:#d0e6f8}
+.map-btn::before{content:'📍';font-size:11px}
+
+.ib{border-radius:9px;padding:10px 14px;font-size:12px;line-height:1.6;margin:8px 0}
+.ib-b{background:var(--lt-blue);border:1px solid rgba(23,97,168,.2);color:var(--blue)}
+.ib-g{background:var(--lt-teal);border:1px solid rgba(15,110,86,.2);color:var(--teal)}
+.ib-r{background:var(--lt-red);border:1px solid rgba(176,48,48,.2);color:var(--red)}
+.ib-p{background:var(--lt-purple);border:1px solid rgba(74,66,168,.2);color:var(--purple)}
+.ib-a{background:var(--lt-amb);border:1px solid rgba(176,112,16,.2);color:var(--amber)}
+
+/* Bus comparison */
+.bus-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.bus-card{border-radius:10px;padding:12px 14px;border:1.5px solid}
+.bus-card.win{border-color:var(--teal);background:var(--lt-teal)}
+.bus-card.alt{border-color:var(--blue);background:var(--lt-blue)}
+.bus-title{font-size:13px;font-weight:700;margin-bottom:8px}
+.bus-row{display:flex;justify-content:space-between;gap:4px;padding:4px 0;border-bottom:1px dashed rgba(0,0,0,.08);font-size:11px}
+.bus-row:last-child{border:none}
+.bus-l{color:#666}.bus-v{font-weight:600;text-align:right}
+.wn{color:var(--teal)}.nw{color:var(--red)}
+
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:20px}
+.opt-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 13px}
+.opt-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.09)}
+.opt-icon{font-size:22px;margin-bottom:5px}
+.opt-name{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.opt-dist{font-size:10px;color:var(--muted);margin-bottom:5px}
+.opt-desc{font-size:11px;color:#555;line-height:1.55}
+
+.pass-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.pass-hd{background:var(--teal);padding:10px 16px;font-size:13px;font-weight:600;color:#fff}
+.pass-row{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:0;border-bottom:1px solid var(--border);font-size:11.5px}
+.pass-row:last-child{border-bottom:none}
+.pass-row.phd{background:#f5f3ee;font-size:10.5px;font-weight:600;color:var(--muted)}
+.pc{padding:8px 13px}.pw{color:var(--teal);font-weight:600}.pn{color:var(--red)}.pm{color:var(--amber)}
+
+@media(max-width:540px){
+  .bus-cmp{grid-template-columns:1fr}
+  .pass-row{grid-template-columns:1.8fr 1fr 1.2fr}
+  .pc:nth-child(3){display:none}
+  .dh-num{font-size:28px}.dh-title{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">2025 教育交流行程</div>
+  <h1>宜蘭縣科技輔導團<br>日本科技教育交流行程</h1>
+  <h2>2025年5月10日（六）－ 5月15日（四）｜全程大眾運輸</h2>
+  <div class="hero-meta">
+    <span class="hbadge gold">CX450 去 ／ GK014 去（第二組）</span>
+    <span class="hbadge">CX451 / MM625 回</span>
+    <span class="hbadge">6天5夜</span>
+    <span class="hbadge">中野中學 × Google × EDIX</span>
+  </div>
+</div>
+
+<div class="hotel-strip">
+  <div class="hotel-grid">
+    <div class="hcard"><div class="hdate">5/10 DAY 1</div><div class="hname">Shinjuku Washington Hotel Main</div><div class="hinfo">西新宿 · 03-3343-3111</div><span class="hbf bf-n">早餐不含</span></div>
+    <div class="hcard"><div class="hdate">5/11 DAY 2</div><div class="hname">APA Hotel 橋本站東</div><div class="hinfo">橋本站步行3分 · 042-705-8111</div><span class="hbf bf-y">✓ 含早餐</span></div>
+    <div class="hcard"><div class="hdate">5/12 DAY 3</div><div class="hname">相鐵 Grand Fresa 東京灣有明</div><div class="hinfo">有明 · 03-6899-2030</div><span class="hbf bf-y">✓ 含早餐</span></div>
+    <div class="hcard"><div class="hdate">5/13–14 DAY 4–5</div><div class="hname">Villa Fontaine Grand Tokyo-Ariake</div><div class="hinfo">有明ガーデン直結 · 03-6426-0505</div><span class="hbf bf-opt">早餐選購¥2,800</span></div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav class="day-nav">
+    <button class="dnbtn on" onclick="sd(0)"><span class="dnum">Day 1</span>5/10 成田→新宿</button>
+    <button class="dnbtn" onclick="sd(1)"><span class="dnum">Day 2</span>5/11 昭和早餐→相模湖</button>
+    <button class="dnbtn" onclick="sd(2)"><span class="dnum">Day 3</span>5/12 中野中學→有明</button>
+    <button class="dnbtn" onclick="sd(3)"><span class="dnum">Day 4</span>5/13 Google→代官山中目黑</button>
+    <button class="dnbtn" onclick="sd(4)"><span class="dnum">Day 5</span>5/14 EDIX教育展</button>
+    <button class="dnbtn" onclick="sd(5)"><span class="dnum">Day 6</span>5/15 利木津→成田返台</button>
+    <button class="dnbtn" onclick="sd(6)"><span class="dnum">附錄</span>PASS & 購物</button>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- ═══ DAY 1 ═══ -->
+<div class="dpanel on" id="p0">
+  <div class="day-hd blue"><div class="dh-flex"><div class="dh-num">01</div><div>
+    <div class="dh-date">MAY 10 (SAT) 2025</div>
+    <div class="dh-title">成田機場 → 新宿 夜晚散策</div>
+    <div class="dh-hotel">Shinjuku Washington Hotel Main ｜ 早餐不含</div>
+  </div></div></div>
+
+  <div class="route-wrap">
+    <div class="route-title">Day 1 移動路線</div>
+    <svg viewBox="0 0 660 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="52" r="26" fill="#e8f1fb" stroke="#1761a8" stroke-width="2"/>
+      <text x="55" y="47" text-anchor="middle" font-size="18">✈</text>
+      <text x="55" y="62" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="600">成田機場</text>
+      <text x="55" y="88" text-anchor="middle" font-size="8.5" fill="#888">17:15 CX450/GK014</text>
+      <line x1="83" y1="52" x2="188" y2="52" stroke="#b5d4f4" stroke-width="2" stroke-dasharray="5 3"/><polygon points="188,48 196,52 188,56" fill="#b5d4f4"/>
+      <text x="138" y="40" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="500">JR NEX 直達</text>
+      <text x="138" y="52" text-anchor="middle" font-size="8.5" fill="#888">約 80 分</text>
+      <text x="138" y="62" text-anchor="middle" font-size="8.5" fill="#0a6644">¥3,070</text>
+      <circle cx="225" cy="52" r="26" fill="#e8f1fb" stroke="#1761a8" stroke-width="2"/>
+      <text x="225" y="47" text-anchor="middle" font-size="18">🚉</text>
+      <text x="225" y="62" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="600">新宿站</text>
+      <text x="225" y="88" text-anchor="middle" font-size="8.5" fill="#888">19:30 到達</text>
+      <line x1="253" y1="52" x2="348" y2="52" stroke="#b5d4f4" stroke-width="2" stroke-dasharray="5 3"/><polygon points="348,48 356,52 348,56" fill="#b5d4f4"/>
+      <text x="305" y="46" text-anchor="middle" font-size="9" fill="#888">步行 8 分</text>
+      <circle cx="385" cy="52" r="26" fill="#e8f1fb" stroke="#1761a8" stroke-width="2"/>
+      <text x="385" y="47" text-anchor="middle" font-size="18">🏨</text>
+      <text x="385" y="62" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="600">Washington</text>
+      <text x="385" y="88" text-anchor="middle" font-size="8.5" fill="#888">Check-in</text>
+      <line x1="413" y1="52" x2="508" y2="52" stroke="#b5d4f4" stroke-width="2" stroke-dasharray="5 3"/><polygon points="508,48 516,52 508,56" fill="#b5d4f4"/>
+      <text x="463" y="46" text-anchor="middle" font-size="9" fill="#888">步行</text>
+      <circle cx="545" cy="52" r="26" fill="#e8f1fb" stroke="#1761a8" stroke-width="2"/>
+      <text x="545" y="47" text-anchor="middle" font-size="18">🌃</text>
+      <text x="545" y="62" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="600">歌舞伎町</text>
+      <text x="545" y="88" text-anchor="middle" font-size="8.5" fill="#888">晚餐 &amp; 夜晚</text>
+    </svg>
+  </div>
+
+  <div class="sec-lbl">行程時間表</div>
+  <table class="itable">
+    <thead><tr><th>時間</th><th>內容</th><th>地點 / 說明</th><th>費用</th></tr></thead>
+    <tbody>
+      <tr><td>17:15</td><td><span class="ev-name">CX450 / GK014 落地</span><div class="ev-note"><span class="pill p-tr">航班</span> 入境・行李・購 Suica・換日幣｜GK014抵T3搭免費接駁→T1</div></td><td>成田機場</td><td class="cost z">¥0</td></tr>
+      <tr class="hi"><td>18:10</td><td><span class="ev-name">NEX 成田特快→新宿</span><div class="ev-note"><span class="pill p-tr">JR NEX</span> 直達・無換乘・約80分</div></td><td>成田→新宿站</td><td class="cost">¥3,070</td></tr>
+      <tr><td>19:30</td><td><span class="ev-name">Check-in Washington Hotel</span><div class="ev-note"><span class="pill p-wk">步行</span> 地下通路步行8分｜明早需自行解決早餐</div></td><td>西新宿</td><td class="cost z">—</td></tr>
+      <tr><td>20:30</td><td><span class="ev-name">新宿夜晚散策 &amp; 晚餐</span><div class="ev-note"><span class="pill p-wk">步行</span> 歌舞伎町・思い出横丁・唐吉訶德24H</div></td><td>新宿周邊</td><td class="cost">¥1,200–1,800</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">餐廳推薦</div>
+  <div class="rg">
+    <a class="rc" href="https://maps.google.com/?q=一蘭拉麵+新宿東口" target="_blank">
+      <div class="rc-hd"><div class="rc-type">RAMEN · 拉麵</div><div class="rc-name">一蘭拉麵 新宿東口店</div><div class="rc-meta"><span class="rc-r">4.2</span><span class="rc-p">¥1,200/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">日本最知名豚骨拉麵，個人隔間，秘傳辛味醬可自訂。24H 營業，長途飛行後最療癒的第一餐。</p><span class="map-btn">03-5361-8002 · 地圖</span></div>
+    </a>
+    <a class="rc" href="https://maps.google.com/?q=つるとんたん+新宿" target="_blank">
+      <div class="rc-hd"><div class="rc-type">UDON · 烏龍麵</div><div class="rc-name">つるとんたん 新宿店</div><div class="rc-meta"><span class="rc-r">4.0</span><span class="rc-p">¥1,500/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">精品烏龍麵，湯頭濃郁麵條彈牙，新宿東口直結，氣氛佳。</p><span class="map-btn">地圖</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ DAY 2 ═══ -->
+<div class="dpanel" id="p1">
+  <div class="day-hd teal"><div class="dh-flex"><div class="dh-num">02</div><div>
+    <div class="dh-date">MAY 11 (SUN) 2025</div>
+    <div class="dh-title">昭和早餐（新宿）→ 相模湖 → 橋本</div>
+    <div class="dh-hotel">APA Hotel 橋本站東 ｜ ✓ 含早餐（但下午才Check-in）</div>
+  </div></div></div>
+
+  <!-- SHOWA BREAKFAST -->
+  <div class="bf-section">
+    <div class="bf-hd">
+      <span class="bf-icon">☕</span>
+      <div>
+        <div class="bf-title" style="color:#7a5c00">早餐不含 → 新宿昭和喫茶推薦</div>
+        <div style="font-size:11px;color:#9a7030;margin-top:2px">08:00–09:15 吃完，09:30 前往高島屋購物</div>
+      </div>
+    </div>
+    <div class="bf-cards">
+      <a class="bf-card" href="https://maps.google.com/?q=珈琲タイムス+新宿" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="bf-card-type">☕ 昭和喫茶 · 1967年開業 · 強烈推薦</div>
+        <div class="bf-card-name">珈琲タイムス Coffee Times</div>
+        <div class="bf-card-desc">真正的昭和老店，非刻意復古，1967年至今裝修幾乎未變。套餐 <b>¥750</b>：咖啡＋半熟蛋＋厚片吐司＋沙拉。現金結算，是新宿老上班族每天的儀式。</div>
+        <div class="bf-card-meta"><span>📍 新宿3-35-11</span><span>⏰ 08:00</span><span>💴 ¥750</span></div>
+      </a>
+      <a class="bf-card" href="https://maps.google.com/?q=Verve+Coffee+Roasters+新宿+NEWoMan" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="bf-card-type">☕ 精品咖啡 · 美國加州品牌</div>
+        <div class="bf-card-name">Verve Coffee Roasters</div>
+        <div class="bf-card-desc">日本一號店 NEWoMan 2F，<b>07:00 最早開</b>。氮氣冷萃咖啡＋牛角麵包，距 Washington 步行 5 分，趕時間的最佳選擇。</div>
+        <div class="bf-card-meta"><span>📍 NEWoMan 新宿 2F</span><span>⏰ 07:00</span><span>💴 ¥600–1,200</span></div>
+      </a>
+      <a class="bf-card" href="https://maps.google.com/?q=Sarabeth's+新宿+LUMINE" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="bf-card-type">🥞 紐約早餐女王</div>
+        <div class="bf-card-name">Sarabeth's LUMINE 2</div>
+        <div class="bf-card-desc">草莓法式吐司・班尼迪克蛋，新宿站南口直結，座位舒適，悠閒享用的好選擇。</div>
+        <div class="bf-card-meta"><span>📍 LUMINE 2 2F</span><span>⏰ 09:00</span><span>💴 ¥1,500–2,500</span></div>
+      </a>
+      <a class="bf-card" href="https://maps.google.com/?q=名代富士そば+新宿" target="_blank" style="text-decoration:none;color:inherit">
+        <div class="bf-card-type">🍜 24H · 在地人 · 最省時</div>
+        <div class="bf-card-name">名代富士そば</div>
+        <div class="bf-card-desc">24H 連鎖蕎麥麵，站著吃 5 分鐘解決，超平價。時間緊時最佳選擇。</div>
+        <div class="bf-card-meta"><span>📍 新宿周邊多家</span><span>⏰ 24H</span><span>💴 ¥400–700</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="route-wrap">
+    <div class="route-title">Day 2 移動路線</div>
+    <svg viewBox="0 0 800 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="48" cy="52" r="24" fill="#fffae8" stroke="#b07010" stroke-width="2"/>
+      <text x="48" y="47" text-anchor="middle" font-size="16">☕</text>
+      <text x="48" y="61" text-anchor="middle" font-size="8.5" fill="#b07010" font-weight="600">昭和早餐</text>
+      <text x="48" y="88" text-anchor="middle" font-size="8" fill="#888">08:00</text>
+      <line x1="74" y1="52" x2="138" y2="52" stroke="#f0c060" stroke-width="2" stroke-dasharray="5 3"/><polygon points="138,48 146,52 138,56" fill="#f0c060"/>
+      <text x="110" y="44" text-anchor="middle" font-size="8.5" fill="#888">步行→購物</text>
+      <circle cx="178" cy="52" r="24" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="178" y="47" text-anchor="middle" font-size="16">🛍</text>
+      <text x="178" y="61" text-anchor="middle" font-size="8.5" fill="#0f6e56" font-weight="600">高島屋購物</text>
+      <text x="178" y="88" text-anchor="middle" font-size="8" fill="#888">09:30</text>
+      <line x1="204" y1="52" x2="298" y2="52" stroke="#a0d4be" stroke-width="2" stroke-dasharray="5 3"/><polygon points="298,48 306,52 298,56" fill="#a0d4be"/>
+      <text x="252" y="41" text-anchor="middle" font-size="8.5" fill="#0f6e56">Keio+JR</text>
+      <text x="252" y="52" text-anchor="middle" font-size="8" fill="#888">60 分</text>
+      <text x="252" y="62" text-anchor="middle" font-size="8" fill="#0a6644">¥780</text>
+      <circle cx="335" cy="52" r="24" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="335" y="47" text-anchor="middle" font-size="16">🏞</text>
+      <text x="335" y="61" text-anchor="middle" font-size="8.5" fill="#0f6e56" font-weight="600">相模湖</text>
+      <text x="335" y="88" text-anchor="middle" font-size="8" fill="#888">散步・午餐</text>
+      <line x1="361" y1="52" x2="455" y2="52" stroke="#a0d4be" stroke-width="2" stroke-dasharray="5 3"/><polygon points="455,48 463,52 455,56" fill="#a0d4be"/>
+      <text x="410" y="41" text-anchor="middle" font-size="8.5" fill="#0f6e56">JR橫濱線</text>
+      <text x="410" y="52" text-anchor="middle" font-size="8" fill="#888">20 分</text>
+      <text x="410" y="62" text-anchor="middle" font-size="8" fill="#0a6644">¥250</text>
+      <circle cx="492" cy="52" r="24" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="492" y="47" text-anchor="middle" font-size="16">🏨</text>
+      <text x="492" y="61" text-anchor="middle" font-size="8.5" fill="#0f6e56" font-weight="600">橋本 APA</text>
+      <text x="492" y="88" text-anchor="middle" font-size="8" fill="#888">15:30 含早餐</text>
+      <line x1="518" y1="52" x2="605" y2="52" stroke="#a0d4be" stroke-width="2" stroke-dasharray="5 3"/><polygon points="605,48 613,52 605,56" fill="#a0d4be"/>
+      <text x="562" y="46" text-anchor="middle" font-size="8.5" fill="#888">步行 5 分</text>
+      <circle cx="640" cy="52" r="24" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="640" y="47" text-anchor="middle" font-size="16">🥩</text>
+      <text x="640" y="61" text-anchor="middle" font-size="8.5" fill="#0f6e56" font-weight="600">焼肉きんぐ</text>
+      <text x="640" y="88" text-anchor="middle" font-size="8" fill="#888">18:00 晚餐</text>
+    </svg>
+  </div>
+
+  <div class="sec-lbl">行程時間表</div>
+  <table class="itable">
+    <thead><tr><th>時間</th><th>內容</th><th>地點</th><th>費用</th></tr></thead>
+    <tbody>
+      <tr class="bf"><td>08:00</td><td><span class="ev-name">☕ 昭和早餐（自選）</span><div class="ev-note"><span class="pill p-bf">早餐</span> 珈琲タイムス（¥750）/ Verve（07:00起）/ 富士そば（24H）</div></td><td>新宿站周邊</td><td class="cost">¥400–1,500</td></tr>
+      <tr><td>09:30</td><td><span class="ev-name">新宿高島屋 Times Square 購物</span><div class="ev-note"><span class="pill p-wk">步行</span> Uniqlo旗艦・松本清・大國藥妝</div></td><td>新宿站南口直結</td><td class="cost z">自由</td></tr>
+      <tr><td>11:10</td><td><span class="ev-name">新宿→相模湖</span><div class="ev-note"><span class="pill p-tr">Keio+JR橫濱線</span> 橋本換乘・約60分</div></td><td>電車</td><td class="cost">¥780</td></tr>
+      <tr><td>12:00</td><td><span class="ev-name">相模湖公園・散步拍照・午餐</span></td><td>湖畔步道</td><td class="cost">¥1,200</td></tr>
+      <tr><td>14:30</td><td><span class="ev-name">相模湖→橋本 Check-in</span><div class="ev-note"><span class="pill p-tr">JR橫濱線</span> 20分</div></td><td>APA Hotel 橋本（含明早早餐）</td><td class="cost">¥250</td></tr>
+      <tr><td>18:00</td><td><span class="ev-name">晚餐：焼肉きんぐ 橋本店</span></td><td>橋本站步行5分</td><td class="cost">¥3,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">晚餐推薦</div>
+  <div class="rg">
+    <a class="rc" href="https://maps.google.com/?q=焼肉きんぐ+橋本店+相模原" target="_blank">
+      <div class="rc-hd"><div class="rc-type">YAKINIKU · 燒肉【首選】</div><div class="rc-name">焼肉きんぐ 橋本店</div><div class="rc-meta"><span class="rc-r">4.1</span><span class="rc-p">¥3,000/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">全國連鎖燒肉，牛舌・和牛五花料多實在，多人聚餐首選。提前訂位。</p><span class="map-btn">042-775-0129 · 地圖</span></div>
+    </a>
+    <a class="rc" href="https://maps.google.com/?q=くら寿司+橋本" target="_blank">
+      <div class="rc-hd"><div class="rc-type">SUSHI · 迴轉壽司</div><div class="rc-name">くら寿司 橋本店</div><div class="rc-meta"><span class="rc-r">4.0</span><span class="rc-p">¥1,500/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">新鮮迴轉壽司，有趣點餐機器，橋本站附近步行可達。</p><span class="map-btn">地圖</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ DAY 3 ═══ -->
+<div class="dpanel" id="p2">
+  <div class="day-hd purple"><div class="dh-flex"><div class="dh-num">03</div><div>
+    <div class="dh-date">MAY 12 (MON) 2025</div>
+    <div class="dh-title">相模中野中學 教育參訪 → 有明</div>
+    <div class="dh-hotel">相鐵 Grand Fresa 東京灣有明 ｜ ✓ 含早餐（06:30–08:30）</div>
+  </div></div></div>
+  <div class="ib ib-p">⭐ 核心目的 — 相模中野中學 教育交流參訪（12:00–17:00）</div>
+
+  <div class="route-wrap">
+    <div class="route-title">Day 3 移動路線</div>
+    <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="52" r="24" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="50" y="47" text-anchor="middle" font-size="16">🍳</text>
+      <text x="50" y="61" text-anchor="middle" font-size="8.5" fill="#4a42a8" font-weight="600">APA 早餐</text>
+      <text x="50" y="88" text-anchor="middle" font-size="8" fill="#888">07:00含早餐</text>
+      <line x1="76" y1="52" x2="148" y2="52" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="148,48 156,52 148,56" fill="#c4c0e8"/>
+      <text x="113" y="44" text-anchor="middle" font-size="8.5" fill="#888">計程車10分</text>
+      <text x="113" y="55" text-anchor="middle" font-size="8" fill="#0a6644">¥1,200</text>
+      <circle cx="188" cy="52" r="26" fill="#eeedfe" stroke="#4a42a8" stroke-width="2.5"/>
+      <text x="188" y="47" text-anchor="middle" font-size="18">🏫</text>
+      <text x="188" y="62" text-anchor="middle" font-size="9" fill="#4a42a8" font-weight="700">中野中學</text>
+      <text x="188" y="88" text-anchor="middle" font-size="8.5" fill="#888">12:00–17:00</text>
+      <line x1="216" y1="52" x2="298" y2="52" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="298,48 306,52 298,56" fill="#c4c0e8"/>
+      <text x="258" y="44" text-anchor="middle" font-size="8.5" fill="#888">計程車10分</text>
+      <circle cx="338" cy="52" r="24" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="338" y="47" text-anchor="middle" font-size="16">🚉</text>
+      <text x="338" y="61" text-anchor="middle" font-size="8.5" fill="#4a42a8" font-weight="600">橋本站</text>
+      <text x="338" y="88" text-anchor="middle" font-size="8" fill="#888">17:30出發</text>
+      <line x1="364" y1="52" x2="478" y2="52" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="478,48 486,52 478,56" fill="#c4c0e8"/>
+      <text x="425" y="40" text-anchor="middle" font-size="8.5" fill="#4a42a8">JR中央線+臨海線</text>
+      <text x="425" y="52" text-anchor="middle" font-size="8" fill="#888">約 75 分</text>
+      <text x="425" y="62" text-anchor="middle" font-size="8" fill="#0a6644">¥840</text>
+      <circle cx="520" cy="52" r="24" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="520" y="47" text-anchor="middle" font-size="16">🏨</text>
+      <text x="520" y="61" text-anchor="middle" font-size="8.5" fill="#4a42a8" font-weight="600">相鐵有明</text>
+      <text x="520" y="88" text-anchor="middle" font-size="8" fill="#888">19:00含早餐</text>
+      <line x1="546" y1="52" x2="625" y2="52" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="625,48 633,52 625,56" fill="#c4c0e8"/>
+      <text x="586" y="46" text-anchor="middle" font-size="8.5" fill="#888">步行10分</text>
+      <circle cx="666" cy="52" r="24" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="666" y="47" text-anchor="middle" font-size="16">🌃</text>
+      <text x="666" y="61" text-anchor="middle" font-size="8.5" fill="#4a42a8" font-weight="600">台場夜景</text>
+      <text x="666" y="88" text-anchor="middle" font-size="8" fill="#888">晚餐</text>
+    </svg>
+  </div>
+
+  <div class="sec-lbl">行程時間表</div>
+  <table class="itable">
+    <thead><tr><th>時間</th><th>內容</th><th>地點</th><th>費用</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>07:00</td><td><span class="ev-name">飯店早餐 ＋ 早上自由時間</span><div class="ev-note">APA Hotel 含早餐｜09:30–11:30 橋本周邊自由活動</div></td><td>APA Hotel</td><td class="cost z">含</td></tr>
+      <tr><td>11:30</td><td><span class="ev-name">橋本站→相模中野中學</span><div class="ev-note"><span class="pill p-tx">計程車</span> 約10分</div></td><td>橋本站出發</td><td class="cost">¥1,200</td></tr>
+      <tr class="pu"><td>12:00–17:00</td><td><span class="ev-name">相模中野中學 教育交流參訪</span><div class="ev-note"><span class="pill p-co">核心目的</span> 含午餐</div></td><td>相模中野中學</td><td class="cost z">¥0</td></tr>
+      <tr><td>17:30</td><td><span class="ev-name">橋本→有明</span><div class="ev-note"><span class="pill p-tr">JR中央線+臨海線</span> 75分</div></td><td>電車</td><td class="cost">¥840</td></tr>
+      <tr><td>19:00</td><td><span class="ev-name">Check-in 相鐵 Grand Fresa</span></td><td>有明（台場10分圈）</td><td class="cost z">—</td></tr>
+      <tr><td>20:00</td><td><span class="ev-name">台場夜景 &amp; 晚餐</span></td><td>台場海濱公園・壽司 Triton</td><td class="cost">¥1,500–2,500</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">晚餐推薦</div>
+  <div class="rg">
+    <a class="rc" href="https://maps.google.com/?q=壽司+Triton+台場" target="_blank">
+      <div class="rc-hd"><div class="rc-type">SUSHI · 迴轉壽司【首選】</div><div class="rc-name">壽司 Triton 台場店</div><div class="rc-meta"><span class="rc-r">4.3</span><span class="rc-p">¥2,500/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">台場人氣最高迴轉壽司，食材當日進貨新鮮，建議18:30前到場。</p><span class="map-btn">03-6457-2715 · 地圖</span></div>
+    </a>
+    <a class="rc" href="https://maps.google.com/?q=炉端焼き磯浜+有明" target="_blank">
+      <div class="rc-hd"><div class="rc-type">IZAKAYA · 居酒屋</div><div class="rc-name">炉端焼き 磯浜 有明店</div><div class="rc-meta"><span class="rc-r">4.2</span><span class="rc-p">¥2,500/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">道地爐端燒，新鮮海鮮・串燒・地酒，交流晚宴首選。</p><span class="map-btn">03-6383-4285 · 地圖</span></div>
+    </a>
+  </div>
+  <div class="ib ib-b">💡 相鐵 ↔ Villa Fontaine 步行 8 分（650m），明天換飯店行李步行可達，完全不費力。</div>
+</div>
+
+<!-- ═══ DAY 4 ═══ -->
+<div class="dpanel" id="p3">
+  <div class="day-hd purple"><div class="dh-flex"><div class="dh-num">04</div><div>
+    <div class="dh-date">MAY 13 (TUE) 2025</div>
+    <div class="dh-title">相鐵早餐 → Google 澀谷 → 表參道・代官山・中目黑</div>
+    <div class="dh-hotel">Villa Fontaine Grand Tokyo-Ariake（第1晚）｜ 早餐選購¥2,800</div>
+  </div></div></div>
+  <div class="ib ib-p">⭐ Google Japan 澀谷辦公室 參訪（10:30–14:15）含午餐｜Scramble Square 19F</div>
+
+  <div class="route-wrap">
+    <div class="route-title">Day 4 移動路線（早餐→澀谷→自由探索→晚間回有明）</div>
+    <svg viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="48" cy="55" r="24" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="48" y="50" text-anchor="middle" font-size="15">🍳</text>
+      <text x="48" y="63" text-anchor="middle" font-size="8.5" fill="#4a42a8" font-weight="600">相鐵早餐</text>
+      <text x="48" y="90" text-anchor="middle" font-size="8" fill="#888">07:00含早餐</text>
+      <line x1="74" y1="55" x2="142" y2="55" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="142,51 150,55 142,59" fill="#c4c0e8"/>
+      <text x="109" y="44" text-anchor="middle" font-size="8.5" fill="#888">臨海線</text>
+      <text x="109" y="55" text-anchor="middle" font-size="8" fill="#888">35分 ¥440</text>
+      <circle cx="182" cy="55" r="26" fill="#eeedfe" stroke="#4a42a8" stroke-width="2.5"/>
+      <text x="182" y="50" text-anchor="middle" font-size="15">🏢</text>
+      <text x="182" y="63" text-anchor="middle" font-size="8.5" fill="#4a42a8" font-weight="700">Google</text>
+      <text x="182" y="90" text-anchor="middle" font-size="8" fill="#888">10:30–14:15</text>
+      <line x1="210" y1="55" x2="278" y2="55" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="278,51 286,55 278,59" fill="#c4c0e8"/>
+      <text x="248" y="44" text-anchor="middle" font-size="8.5" fill="#888">步行12分</text>
+      <circle cx="318" cy="55" r="24" fill="#fffae8" stroke="#b07010" stroke-width="2"/>
+      <text x="318" y="50" text-anchor="middle" font-size="15">🌿</text>
+      <text x="318" y="63" text-anchor="middle" font-size="8.5" fill="#b07010" font-weight="600">表參道</text>
+      <text x="318" y="90" text-anchor="middle" font-size="8" fill="#888">三宅一生</text>
+      <line x1="344" y1="55" x2="412" y2="55" stroke="#f0c060" stroke-width="2" stroke-dasharray="5 3"/><polygon points="412,51 420,55 412,59" fill="#f0c060"/>
+      <text x="380" y="44" text-anchor="middle" font-size="8.5" fill="#888">步行15分</text>
+      <circle cx="450" cy="55" r="24" fill="#fffae8" stroke="#b07010" stroke-width="2"/>
+      <text x="450" y="50" text-anchor="middle" font-size="15">📚</text>
+      <text x="450" y="63" text-anchor="middle" font-size="8.5" fill="#b07010" font-weight="600">代官山</text>
+      <text x="450" y="90" text-anchor="middle" font-size="8" fill="#888">蔦屋書店</text>
+      <line x1="476" y1="55" x2="544" y2="55" stroke="#f0c060" stroke-width="2" stroke-dasharray="5 3"/><polygon points="544,51 552,55 544,59" fill="#f0c060"/>
+      <text x="512" y="44" text-anchor="middle" font-size="8.5" fill="#888">東橫線2站</text>
+      <circle cx="582" cy="55" r="24" fill="#fffae8" stroke="#b07010" stroke-width="2"/>
+      <text x="582" y="50" text-anchor="middle" font-size="15">🌊</text>
+      <text x="582" y="63" text-anchor="middle" font-size="8.5" fill="#b07010" font-weight="600">中目黑</text>
+      <text x="582" y="90" text-anchor="middle" font-size="8" fill="#888">川邊晚餐</text>
+      <line x1="608" y1="55" x2="700" y2="55" stroke="#a0d4be" stroke-width="2" stroke-dasharray="5 3"/><polygon points="700,51 708,55 700,59" fill="#a0d4be"/>
+      <text x="656" y="43" text-anchor="middle" font-size="8.5" fill="#0f6e56">東橫→臨海線</text>
+      <text x="656" y="55" text-anchor="middle" font-size="8" fill="#888">40分 ¥440</text>
+      <circle cx="742" cy="55" r="24" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="742" y="50" text-anchor="middle" font-size="15">🏨</text>
+      <text x="742" y="63" text-anchor="middle" font-size="8.5" fill="#0f6e56" font-weight="600">Villa Fontaine</text>
+      <text x="742" y="90" text-anchor="middle" font-size="8" fill="#888">20:30 Check-in</text>
+    </svg>
+  </div>
+
+  <div class="sec-lbl">行程時間表</div>
+  <table class="itable">
+    <thead><tr><th>時間</th><th>內容</th><th>地點</th><th>費用</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>07:00</td><td><span class="ev-name">相鐵早餐 ＋ 行李處理</span><div class="ev-note"><span class="pill p-bf">含早餐</span> 退房後行李步行8分存至 Villa Fontaine</div></td><td>相鐵 Grand Fresa</td><td class="cost z">含</td></tr>
+      <tr><td>09:10</td><td><span class="ev-name">有明→澀谷</span><div class="ev-note"><span class="pill p-tr">臨海線</span> 東京テレポート→澀谷 直達 35分</div></td><td>電車</td><td class="cost">¥440</td></tr>
+      <tr class="am"><td>09:35–10:20</td><td><span class="ev-name">澀谷 Scramble Square 早逛</span><div class="ev-note"><span class="pill p-wk">步行</span> Uniqlo（09:30開）・Loft</div></td><td>澀谷</td><td class="cost z">自由</td></tr>
+      <tr class="pu"><td>10:30–14:15</td><td><span class="ev-name">Google Japan 澀谷辦公室 參訪</span><div class="ev-note"><span class="pill p-co">核心目的</span><span class="pill p-wk">含午餐</span></div></td><td>Scramble Square 19F</td><td class="cost z">¥0</td></tr>
+      <tr class="am"><td>14:15–16:00</td><td><span class="ev-name">🌿 表參道 — 三宅一生旗艦店</span><div class="ev-note"><span class="pill p-wk">步行12分</span> HOMME PLISSÉ・BAO BAO・PLEATS PLEASE</div></td><td>表參道・青山</td><td class="cost z">自由</td></tr>
+      <tr class="am"><td>16:00–17:00</td><td><span class="ev-name">📚 代官山 T-SITE 蔦屋書店</span><div class="ev-note"><span class="pill p-wk">步行15分</span> 東京最美書店・戶外咖啡座</div></td><td>代官山</td><td class="cost">¥500–1,000</td></tr>
+      <tr class="am"><td>17:00–19:30</td><td><span class="ev-name">🌊 中目黑川邊散步 ＋ 晚餐</span><div class="ev-note"><span class="pill p-tr">東橫線</span> 代官山→中目黑 1站</div></td><td>中目黑</td><td class="cost">¥3,000–5,000</td></tr>
+      <tr class="hi"><td>19:30</td><td><span class="ev-name">中目黑→有明 Check-in Villa Fontaine</span><div class="ev-note"><span class="pill p-tr">東橫線→臨海線</span> 40分 ¥440｜取行李→Check-in</div></td><td>Villa Fontaine</td><td class="cost">¥440</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-lbl">下午景點選項（14:15 後）</div>
+  <div class="opt-grid">
+    <div class="opt-card"><div class="opt-icon">🌿</div><div class="opt-name">表參道・青山</div><div class="opt-dist">澀谷步行 12 分</div><div class="opt-desc"><b>三宅一生全系列旗艦區</b>，台日價差 30–50%，BAO BAO 每人限購 2 個。<a href="https://maps.google.com/?q=ISSEY+MIYAKE+表参道" target="_blank" style="color:var(--blue);font-size:10.5px;display:block;margin-top:4px">📍 地圖</a></div></div>
+    <div class="opt-card"><div class="opt-icon">📚</div><div class="opt-name">代官山 T-SITE</div><div class="opt-dist">澀谷步行 15 分</div><div class="opt-desc">東京最美蔦屋書店，戶外咖啡座休憩，歐風選物店林立。<a href="https://maps.google.com/?q=代官山+蔦屋書店" target="_blank" style="color:var(--blue);font-size:10.5px;display:block;margin-top:4px">📍 地圖</a></div></div>
+    <div class="opt-card"><div class="opt-icon">🌊</div><div class="opt-name">中目黑川邊</div><div class="opt-dist">東橫線 1 站</div><div class="opt-desc">目黑川沿岸獨立選物店・Starbucks 旗艦・川邊晚餐，黃昏光線最美。<a href="https://maps.google.com/?q=中目黒+目黒川" target="_blank" style="color:var(--blue);font-size:10.5px;display:block;margin-top:4px">📍 地圖</a></div></div>
+    <div class="opt-card"><div class="opt-icon">🎡</div><div class="opt-name">澀谷 SKY 展望台</div><div class="opt-dist">Scramble Square 45–46F</div><div class="opt-desc">黃昏 16:30 最美，360°俯瞰東京。門票 ¥2,000，建議網路預購。<a href="https://maps.google.com/?q=Shibuya+Sky" target="_blank" style="color:var(--blue);font-size:10.5px;display:block;margin-top:4px">📍 地圖</a></div></div>
+  </div>
+
+  <div class="sec-lbl">晚餐推薦（中目黑・澀谷）</div>
+  <div class="rg">
+    <a class="rc" href="https://maps.google.com/?q=肉山+中目黒" target="_blank">
+      <div class="rc-hd"><div class="rc-type">WAGYU · A5和牛吃到飽【中目黑】</div><div class="rc-name">肉山 中目黑</div><div class="rc-meta"><span class="rc-r">4.4</span><span class="rc-p">¥6,000–8,000/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">A5和牛無限暢吃，中目黑川旁，超人氣需提前電話訂位。</p><span class="map-btn">地圖</span></div>
+    </a>
+    <a class="rc" href="https://maps.google.com/?q=叙々苑+澀谷" target="_blank">
+      <div class="rc-hd"><div class="rc-type">YAKINIKU · 和牛燒肉【澀谷】</div><div class="rc-name">敍々苑 澀谷店</div><div class="rc-meta"><span class="rc-r">4.3</span><span class="rc-p">¥4,000–6,000/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">日本最高級燒肉連鎖，Google 結束後步行可達，適合慶功晚宴。</p><span class="map-btn">地圖</span></div>
+    </a>
+    <a class="rc" href="https://maps.google.com/?q=LEGARE+代官山" target="_blank">
+      <div class="rc-hd"><div class="rc-type">FRENCH · 法式【代官山】</div><div class="rc-name">LEGARE Daikanyama</div><div class="rc-meta"><span class="rc-r">4.2</span><span class="rc-p">¥3,000–5,000/人</span></div></div>
+      <div class="rc-bd"><p class="rc-desc">代官山隱巷法式小館，庭院座位輕鬆優雅，漫遊後舒適晚餐首選。</p><span class="map-btn">地圖</span></div>
+    </a>
+  </div>
+  <div class="ib ib-g">✅ Day 4、5 都住 Villa Fontaine，幾點回有明都 OK，22:00 前 Check-in 完全沒問題。</div>
+</div>
+
+<!-- ═══ DAY 5 ═══ -->
+<div class="dpanel" id="p4">
+  <div class="day-hd purple"><div class="dh-flex"><div class="dh-num">05</div><div>
+    <div class="dh-date">MAY 14 (WED) 2025</div>
+    <div class="dh-title">EDIX 教育展（Tokyo Big Sight）＋ 台場採買</div>
+    <div class="dh-hotel">Villa Fontaine Grand Tokyo-Ariake（第2晚）｜ 早餐選購¥2,800</div>
+  </div></div></div>
+  <div class="ib ib-p">⭐ EDIX 教育展 09:00–17:00｜飯店步行 10 分，完全無需交通費</div>
+
+  <!-- VF BREAKFAST SECTION -->
+  <div class="bf-section good">
+    <div class="bf-hd">
+      <span class="bf-icon">🍽</span>
+      <div>
+        <div class="bf-title" style="color:#0a6644">Villa Fontaine 早餐加購建議（強烈推薦）¥2,800/人</div>
+        <div style="font-size:11px;color:#1a7050;margin-top:2px">06:00–10:00（Last Order 09:30）｜建議 06:30 入座避免人潮</div>
+      </div>
+    </div>
+    <div class="bf-cards">
+      <div class="bf-card">
+        <div class="bf-card-type">📊 官方資料</div>
+        <div class="bf-card-name">約 80 種菜色自助餐</div>
+        <div class="bf-card-desc">日式・西式・中式三合一，<b>主廚 Chef Performance 現場料理</b>，邊看現煮邊享用。¥2,800（5/19後漲¥3,200，本次行程適用舊價）</div>
+      </div>
+      <div class="bf-card">
+        <div class="bf-card-type">⭐ 旅客評價精選</div>
+        <div class="bf-card-name">評分高、品項豐富</div>
+        <div class="bf-card-desc">"The breakfast buffet was really good, with <b>great sashimi options</b> and plenty of fresh and pickled vegetables, pretty good coffee, and even <b>ice cream and desserts</b>." — Tripadvisor</div>
+      </div>
+      <div class="bf-card">
+        <div class="bf-card-type">⚠️ 注意事項</div>
+        <div class="bf-card-name">人潮管理</div>
+        <div class="bf-card-desc">活動旺季（EDIX 期間）可能需要排隊入場。建議 <b>06:30–07:30</b> 早去，08:30 前用完，步行 10 分 09:00 準時到 Big Sight。</div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:11.5px;color:#0a6644">💡 此日加購早餐最划算：¥2,800 含 80 種菜色 + 刺身 + 甜點，比外食高 CP，而且不用出飯店就能充分準備好參展的體力。</div>
+  </div>
+
+  <div class="route-wrap">
+    <div class="route-title">Day 5 移動路線（幾乎全在有明步行圈內）</div>
+    <svg viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="52" r="26" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="55" y="47" text-anchor="middle" font-size="16">🍽</text>
+      <text x="55" y="62" text-anchor="middle" font-size="9" fill="#4a42a8" font-weight="600">VF 早餐</text>
+      <text x="55" y="88" text-anchor="middle" font-size="8.5" fill="#888">06:30 推薦時間</text>
+      <line x1="83" y1="52" x2="170" y2="52" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="170,48 178,52 170,56" fill="#c4c0e8"/>
+      <text x="130" y="40" text-anchor="middle" font-size="9" fill="#4a42a8">步行 10 分</text>
+      <circle cx="210" cy="52" r="26" fill="#eeedfe" stroke="#4a42a8" stroke-width="2.5"/>
+      <text x="210" y="47" text-anchor="middle" font-size="16">🎪</text>
+      <text x="210" y="62" text-anchor="middle" font-size="9" fill="#4a42a8" font-weight="700">EDIX 展</text>
+      <text x="210" y="88" text-anchor="middle" font-size="8.5" fill="#888">09:00–17:00</text>
+      <line x1="238" y1="52" x2="328" y2="52" stroke="#c4c0e8" stroke-width="2" stroke-dasharray="5 3"/><polygon points="328,48 336,52 328,56" fill="#c4c0e8"/>
+      <text x="285" y="40" text-anchor="middle" font-size="9" fill="#888">步行15分（選）</text>
+      <circle cx="368" cy="52" r="26" fill="#eeedfe" stroke="#4a42a8" stroke-width="2"/>
+      <text x="368" y="47" text-anchor="middle" font-size="16">🔬</text>
+      <text x="368" y="62" text-anchor="middle" font-size="9" fill="#4a42a8" font-weight="600">Miraikan</text>
+      <text x="368" y="88" text-anchor="middle" font-size="8.5" fill="#888">科學未來館¥630</text>
+      <line x1="396" y1="52" x2="484" y2="52" stroke="#a0d4be" stroke-width="2" stroke-dasharray="5 3"/><polygon points="484,48 492,52 484,56" fill="#a0d4be"/>
+      <text x="440" y="40" text-anchor="middle" font-size="9" fill="#888">步行 10 分</text>
+      <circle cx="525" cy="52" r="26" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="525" y="47" text-anchor="middle" font-size="16">🛍</text>
+      <text x="525" y="62" text-anchor="middle" font-size="9" fill="#0f6e56" font-weight="600">台場採買</text>
+      <text x="525" y="88" text-anchor="middle" font-size="8.5" fill="#888">DiverCity・Donki</text>
+      <line x1="553" y1="52" x2="635" y2="52" stroke="#a0d4be" stroke-width="2" stroke-dasharray="5 3"/><polygon points="635,48 643,52 635,56" fill="#a0d4be"/>
+      <text x="596" y="40" text-anchor="middle" font-size="9" fill="#888">步行 5 分</text>
+      <circle cx="664" cy="52" r="22" fill="#e6f4f0" stroke="#0f6e56" stroke-width="2"/>
+      <text x="664" y="48" text-anchor="middle" font-size="13">🍽</text>
+      <text x="664" y="60" text-anchor="middle" font-size="8.5" fill="#0f6e56" font-weight="600">晚餐</text>
+      <text x="664" y="88" text-anchor="middle" font-size="8.5" fill="#888">有明ガーデン</text>
+    </svg>
+  </div>
+
+  <div class="sec-lbl">行程時間表</div>
+  <table class="itable">
+    <thead><tr><th>時間</th><th>內容</th><th>地點</th><th>費用</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>06:30</td><td><span class="ev-name">Villa Fontaine 早餐（推薦加購）</span><div class="ev-note"><span class="pill p-bf">¥2,800</span> 06:30入座避人潮・約80種菜色・刺身・主廚現場料理</div></td><td>飯店餐廳 Grand Aile</td><td class="cost">¥2,800</td></tr>
+      <tr class="pu"><td>09:00–17:00</td><td><span class="ev-name">EDIX 教育展</span><div class="ev-note"><span class="pill p-co">核心目的</span><span class="pill p-wk">步行10分</span> 展場設午餐區</div></td><td>Tokyo Big Sight</td><td class="cost z">¥0</td></tr>
+      <tr><td>17:00</td><td><span class="ev-name">Miraikan 科學未來館（選擇性）</span><div class="ev-note"><span class="pill p-wk">步行15分</span> AI・太空・生命科學互動展</div></td><td>Miraikan</td><td class="cost">¥630</td></tr>
+      <tr class="hi"><td>18:00</td><td><span class="ev-name">台場 DiverCity・Aqua City 最後採買</span><div class="ev-note"><span class="pill p-wk">步行</span> Uniqlo・GU・唐吉訶德24H</div></td><td>台場商場</td><td class="cost z">自由</td></tr>
+      <tr><td>19:30</td><td><span class="ev-name">晚餐</span></td><td>有明ガーデン or 台場商場</td><td class="cost">¥1,500–2,000</td></tr>
+      <tr><td>22:00</td><td><span class="ev-name">行李整理打包</span><div class="ev-note">液體藥妝留到明天機場購買｜便利商店買好明天早餐</div></td><td>飯店</td><td class="cost z">—</td></tr>
+    </tbody>
+  </table>
+  <div class="ib ib-a">💡 明天 Day 6 早上若搭 09:30 利木津巴士，建議<b>今晚在 7-11 或 ガーデン超市買好明天早餐食物</b>（飯糰・三明治・咖啡），早上 07:30 起床快速吃完，08:30 前整理好行李。</div>
+</div>
+
+<!-- ═══ DAY 6 ═══ -->
+<div class="dpanel" id="p5">
+  <div class="day-hd red"><div class="dh-flex"><div class="dh-num">06</div><div>
+    <div class="dh-date">MAY 15 (THU) 2025</div>
+    <div class="dh-title">有明ガーデン → 利木津巴士直達成田 → 返台</div>
+    <div class="dh-hotel">⚠️ 第一組09:30出發 ／ 第二組10:00出發（利木津バス）</div>
+  </div></div></div>
+
+  <div class="ib ib-r">⚠️ 利木津巴士從有明ガーデン 1F 直接搭，無需換乘！行李放行李艙。第一組 09:30 出發（CX451 15:45），第二組 10:00 出發（MM625 16:50）。</div>
+
+  <!-- BUS vs NEX comparison -->
+  <div class="bf-section" style="background:#f4f0ff;border-color:#c4c0e8">
+    <div class="bf-hd">
+      <span class="bf-icon">🚌</span>
+      <div>
+        <div class="bf-title" style="color:#4a42a8">回程方式：利木津巴士 vs NEX 電車</div>
+        <div style="font-size:11px;color:#6b62c8;margin-top:2px">最終推薦：利木津巴士（飯店直結・省¥8,050・行李輕鬆）</div>
+      </div>
+    </div>
+    <div class="bus-cmp">
+      <div class="bus-card win">
+        <div class="bus-title" style="color:#0a6644">✅ 推薦：利木津巴士</div>
+        <div class="bus-row"><span class="bus-l">出發地</span><span class="bus-v wn">有明ガーデン 1F（飯店直結）</span></div>
+        <div class="bus-row"><span class="bus-l">換乘次數</span><span class="bus-v wn">0 次（直達成田）</span></div>
+        <div class="bus-row"><span class="bus-l">費用/人</span><span class="bus-v wn">約¥3,200</span></div>
+        <div class="bus-row"><span class="bus-l">5人合計</span><span class="bus-v wn">約¥16,000</span></div>
+        <div class="bus-row"><span class="bus-l">所要時間</span><span class="bus-v">約75–90分</span></div>
+        <div class="bus-row"><span class="bus-l">行李</span><span class="bus-v wn">行李艙放行李，免自提</span></div>
+      </div>
+      <div class="bus-card alt">
+        <div class="bus-title" style="color:#1761a8">NEX 電車（原計畫）</div>
+        <div class="bus-row"><span class="bus-l">出發地</span><span class="bus-v">テレポート站（步行5分）</span></div>
+        <div class="bus-row"><span class="bus-l">換乘次數</span><span class="bus-v nw">1 次（臨海線→NEX）</span></div>
+        <div class="bus-row"><span class="bus-l">費用/人</span><span class="bus-v nw">¥4,810</span></div>
+        <div class="bus-row"><span class="bus-l">5人合計</span><span class="bus-v nw">¥24,050（多¥8,050）</span></div>
+        <div class="bus-row"><span class="bus-l">所要時間</span><span class="bus-v">130分（固定準確）</span></div>
+        <div class="bus-row"><span class="bus-l">行李</span><span class="bus-v nw">需自提大行李搭電車</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="route-wrap">
+    <div class="route-title">Day 6 回程路線（利木津巴士直達成田，兩組各搭不同班次）</div>
+    <svg viewBox="0 0 820 130" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="55" r="28" fill="#fbeaea" stroke="#b03030" stroke-width="2.5"/>
+      <text x="60" y="48" text-anchor="middle" font-size="13">🏨</text>
+      <text x="60" y="60" text-anchor="middle" font-size="8.5" fill="#b03030" font-weight="600">Villa Fontaine</text>
+      <text x="60" y="70" text-anchor="middle" font-size="8" fill="#b03030">有明ガーデン</text>
+      <text x="60" y="90" text-anchor="middle" font-size="7.5" fill="#888">①09:30 ②10:00</text>
+      <!-- bus arrow -->
+      <rect x="95" y="48" width="260" height="14" rx="5" fill="#f4eeff" stroke="#c4c0e8" stroke-width="1"/>
+      <text x="225" y="58" text-anchor="middle" font-size="9" fill="#7a22a8" font-weight="600">🚌 利木津巴士 直達（75–90分）¥3,200/人</text>
+      <polygon points="355,50 363,55 355,60" fill="#c4c0e8"/>
+      <circle cx="405" cy="55" r="28" fill="#fbeaea" stroke="#b03030" stroke-width="2.5"/>
+      <text x="405" y="48" text-anchor="middle" font-size="13">✈</text>
+      <text x="405" y="60" text-anchor="middle" font-size="8.5" fill="#b03030" font-weight="700">成田機場 T1</text>
+      <text x="405" y="70" text-anchor="middle" font-size="8" fill="#b03030">①10:45 ②11:15</text>
+      <text x="405" y="90" text-anchor="middle" font-size="7.5" fill="#888">退稅・Check-in・免稅區</text>
+      <!-- two flights -->
+      <text x="565" y="25" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="600">第一組 CX451</text>
+      <circle cx="565" cy="60" r="26" fill="#e8f1fb" stroke="#1761a8" stroke-width="2"/>
+      <text x="565" y="54" text-anchor="middle" font-size="13">✈</text>
+      <text x="565" y="66" text-anchor="middle" font-size="9" fill="#1761a8" font-weight="700">15:45 起飛</text>
+      <text x="565" y="95" text-anchor="middle" font-size="8" fill="#888">5 小時空檔</text>
+      <text x="705" y="25" text-anchor="middle" font-size="9" fill="#9a6a00" font-weight="600">第二組 MM625</text>
+      <circle cx="705" cy="60" r="26" fill="#fffae8" stroke="#b07010" stroke-width="2"/>
+      <text x="705" y="54" text-anchor="middle" font-size="13">✈</text>
+      <text x="705" y="66" text-anchor="middle" font-size="9" fill="#b07010" font-weight="700">16:50 起飛</text>
+      <text x="705" y="95" text-anchor="middle" font-size="8" fill="#888">多1小時採購</text>
+      <line x1="435" y1="50" x2="537" y2="54" stroke="#b5d4f4" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <polygon points="537,50 543,54 537,58" fill="#b5d4f4"/>
+      <line x1="435" y1="60" x2="677" y2="60" stroke="#f0c060" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <polygon points="677,56 683,60 677,64" fill="#f0c060"/>
+      <!-- legend -->
+      <rect x="60" y="110" width="10" height="6" rx="2" fill="#f4eeff" stroke="#c4c0e8"/>
+      <text x="74" y="118" font-size="8" fill="#7a22a8">利木津バス（有明ガーデン1F）</text>
+      <rect x="270" y="110" width="10" height="6" rx="2" fill="#e8f1fb" stroke="#1761a8"/>
+      <text x="284" y="118" font-size="8" fill="#666">第一組</text>
+      <rect x="320" y="110" width="10" height="6" rx="2" fill="#fffae8" stroke="#b07010"/>
+      <text x="334" y="118" font-size="8" fill="#666">第二組（多1小時）</text>
+    </svg>
+  </div>
+
+  <div class="sec-lbl">行程時間表（兩組分流）</div>
+  <table class="itable">
+    <thead><tr><th>時間</th><th>內容</th><th>第一組（CX451）</th><th>第二組（MM625）</th></tr></thead>
+    <tbody>
+      <tr class="bf"><td>07:30</td><td><span class="ev-name">早餐自理（前一晚備好）</span><div class="ev-note"><span class="pill p-bf">便利商店</span> 飯糰・三明治・咖啡，昨晚已買好</div></td><td colspan="2" style="text-align:center">飯店房間快速用餐</td></tr>
+      <tr><td>08:30</td><td><span class="ev-name">退房・行李整理</span><div class="ev-note">前往有明ガーデン 1F 利木津巴士乘車站</div></td><td>09:00 前往乘車站</td><td>09:30 前往乘車站</td></tr>
+      <tr class="wa"><td>09:30 / 10:00</td><td><span class="ev-name">🚌 利木津巴士出發→成田</span><div class="ev-note"><span class="pill p-bus">利木津バス</span> 有明ガーデン 1F 直接搭・行李放行李艙・直達成田 T1</div></td><td>09:30 出發</td><td>10:00 出發</td></tr>
+      <tr class="hi"><td>10:45 / 11:15</td><td><span class="ev-name">抵達成田機場 T1</span><div class="ev-note">辦理退稅・各組分頭 Check-in・行李托運</div></td><td>10:45 抵達</td><td>11:15 抵達</td></tr>
+      <tr><td>11:00–14:30</td><td><span class="ev-name">出境後免稅區採購</span><div class="ev-note">Fa-So-La（化妝品5%折）・液體藥妝最後補購</div></td><td>約 3.5 小時</td><td>約 4 小時+</td></tr>
+      <tr class="wa"><td>15:45</td><td><span class="ev-name">CX451 起飛 🇹🇼</span></td><td>返台</td><td>—</td></tr>
+      <tr class="wa"><td>16:50</td><td><span class="ev-name">MM625 起飛 🇹🇼</span></td><td>—</td><td>返台（多1小時採購）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ib ib-g">✅ 利木津巴士乘車站：有明ガーデン 1F バスターミナル 1番乗り場（飯店電梯到 1F 直走即到）。行李放行李艙，大行李完全不用搬上電車，最適合帶滿戰利品的返台日！建議出發前 2–3 天在東京空港交通官網預訂並指定座位。</div>
+  <a href="https://www.limousinebus.co.jp/ja/busstop/detail/ARIAKEGARDEN/" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--blue);background:var(--lt-blue);border:1px solid rgba(23,97,168,.2);border-radius:8px;padding:8px 14px;text-decoration:none;margin-top:6px">🔗 東京空港交通 有明ガーデン 時刻表・預訂頁面</a>
+</div>
+
+<!-- ═══ APPENDIX ═══ -->
+<div class="dpanel" id="p6">
+  <div class="sec-lbl">交通 PASS 建議</div>
+  <div class="pass-wrap">
+    <div class="pass-hd">票券分析（成田・新宿・橋本・有明・澀谷・中目黑）</div>
+    <div class="pass-row phd"><div class="pc">票種</div><div class="pc">價格</div><div class="pc">本次適用</div><div class="pc">建議</div></div>
+    <div class="pass-row"><div class="pc"><b>Suica（西瓜 IC 卡）</b></div><div class="pc">¥500押金+儲值</div><div class="pc pw">✅ 全程通用</div><div class="pc pw">必備</div></div>
+    <div class="pass-row"><div class="pc"><b>N'EX 來回票（去程用）</b></div><div class="pc">¥4,000</div><div class="pc pw">✅ 成田→新宿（去程）</div><div class="pc pw">去程推薦，回程改巴士</div></div>
+    <div class="pass-row"><div class="pc">Keio 1-Day Pass</div><div class="pc">¥900</div><div class="pc pw">✅ Day 2–3 Keio線</div><div class="pc pw">Day2考慮購買</div></div>
+    <div class="pass-row"><div class="pc"><b>利木津巴士 回程</b></div><div class="pc">¥3,200/人</div><div class="pc pw">✅ 有明→成田 Day6</div><div class="pc pw">強烈推薦・省¥8,050</div></div>
+    <div class="pass-row"><div class="pc">JR PASS 全國</div><div class="pc">¥50,000+</div><div class="pc pn">❌ 多為私鐵</div><div class="pc pn">不值得</div></div>
+  </div>
+
+  <div class="sec-lbl">購物行程推薦</div>
+  <div class="rg">
+    <div class="rc" style="cursor:default">
+      <div class="rc-hd"><div class="rc-type">Day 2 早上｜新宿</div><div class="rc-name">高島屋 Times Square</div></div>
+      <div class="rc-bd"><p class="rc-desc">Uniqlo旗艦・松本清・大國藥妝｜09:30 開門，出發相模湖前逛 1.5 小時。</p></div>
+    </div>
+    <div class="rc" style="cursor:default">
+      <div class="rc-hd"><div class="rc-type">Day 4 下午｜表參道</div><div class="rc-name">三宅一生旗艦群</div></div>
+      <div class="rc-bd"><p class="rc-desc">HOMME PLISSÉ・BAO BAO・PLEATS PLEASE 全集中｜Google 後步行 12 分，台日價差 30–50%。</p></div>
+    </div>
+    <div class="rc" style="cursor:default">
+      <div class="rc-hd"><div class="rc-type">Day 4 澀谷→銀座</div><div class="rc-name">WORKMAN Plus 銀座店</div></div>
+      <div class="rc-bd"><p class="rc-desc">台灣未設門市！防水外套¥3,000起，比知名品牌便宜 60–70%。銀座東急Plaza內。</p></div>
+    </div>
+    <div class="rc" style="cursor:default">
+      <div class="rc-hd"><div class="rc-type">Day 5 展後｜台場</div><div class="rc-name">DiverCity・Aqua City</div></div>
+      <div class="rc-bd"><p class="rc-desc">Uniqlo・GU・唐吉訶德24H・伴手禮，EDIX展後步行可達，最後補購機會。</p></div>
+    </div>
+    <div class="rc" style="cursor:default">
+      <div class="rc-hd"><div class="rc-type">Day 6 機場</div><div class="rc-name">成田機場免稅區 Fa-So-La</div></div>
+      <div class="rc-bd"><p class="rc-desc">化妝品5%折・液體藥妝（眼藥水・精華液）在此購買最省事，不用托運。</p></div>
+    </div>
+  </div>
+
+  <div class="sec-lbl">緊急聯絡</div>
+  <table class="itable">
+    <thead><tr><th>單位</th><th>電話</th><th>說明</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>🚔 警察</td><td>110</td><td>遺失護照・緊急事件</td><td></td></tr>
+      <tr><td>🚑 救護車</td><td>119</td><td>緊急醫療</td><td></td></tr>
+      <tr><td>🇹🇼 台灣代表處</td><td>03-3280-7811</td><td>護照遺失・24H緊急協助</td><td></td></tr>
+      <tr><td>✈ 成田機場</td><td>0476-34-8000</td><td>機場服務・遺失物</td><td></td></tr>
+      <tr><td>🚌 利木津巴士</td><td>03-3665-7232</td><td>東京空港交通・預訂確認</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- .main -->
+
+<script>
+function sd(i){
+  document.querySelectorAll('.dnbtn').forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.querySelectorAll('.dpanel').forEach((p,j)=>p.classList.toggle('on',i===j));
+  window.scrollTo({top:document.querySelector('.nav-wrap').offsetTop-4,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
